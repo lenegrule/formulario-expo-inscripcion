@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Inscripción - Expo PATVET 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(130deg, #b50464 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        label .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 20px;
+            padding-right: 40px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 30px;
+            border: 2px dashed #667eea;
+            border-radius: 5px;
+            background-color: #f8f9ff;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .file-input-label:hover {
+            background-color: #f0f2ff;
+            border-color: #764ba2;
+        }
+
+        .file-input-label svg {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        .file-input-label span {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 8px;
+            padding: 8px 12px;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 5px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .file-name.show {
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-row-full {
+            grid-column: 1 / -1;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        input.error,
+        select.error {
+            border-color: #e74c3c;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #b50464 0%, #764ba2 90%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-message {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .alert-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-message.error.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .form-header h1 {
+                font-size: 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>📋 Inscripción Expo PATVET 2026</h1>
+            <p>Completa el formulario para registrarte ;)</p>
+        </div>
+
+        <div class="alert-message error" id="alertMessage"></div>
+        <div class="success-message" id="successMessage">
+            ✅ ¡Inscripción realizada con éxito! Nos pondremos en contacto pronto.
+        </div>
+
+        <form id="formularioInscripcion" enctype="multipart/form-data">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombres">Nombres <span class="required">*</span></label>
+                    <input type="text" id="nombres" name="nombres" placeholder="Ingrese su Nombre" required>
+                    <div class="error-message" id="error-nombres">Este campo es requerido</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="apellidos">Apellidos <span class="required">*</span></label>
+                    <input type="text" id="apellidos" name="apellidos" placeholder="Ingrese su Apellido" required>
+                    <div class="error-message" id="error-apellidos">Este campo es requerido</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="documento">Documento de Identidad <span class="required">*</span></label>
+                    <input type="text" id="documento" name="documento" placeholder="# de documento de indentidad" required>
+                    <div class="error-message" id="error-documento">Este campo es requerido</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono <span class="required">*</span></label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="# de celular" required>
+                    <div class="error-message" id="error-telefono">Este campo es requerido</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo Electrónico <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="sucorreo@correo.com" required>
+                <div class="error-message" id="error-email">Por favor ingresa un correo válido</div>
+            </div>
+
+            <div class="form-group">
+                <label for="institucion">Institución/Empresa de la que Proviene <span class="required">*</span></label>
+                <input type="text" id="institucion" name="institucion" placeholder="Universidad/Empresa" required>
+                <div class="error-message" id="error-institucion">Este campo es requerido</div>
+            </div>
+
+            <div class="form-group">
+                <label for="categoria">Categoría <span class="required">*</span></label>
+                <select id="categoria" name="categoria" required>
+                    <option value="">-- Seleccione una opción --</option>
+                    <option value="Profesional">Profesional</option>
+                    <option value="Estudiante">Estudiante</option>
+                    <option value="Profesional">Independiente</option>
+                </select>
+                <div class="error-message" id="error-categoria">Este campo es requerido</div>
+            </div>
+
+            <div class="form-group">
+                <label for="comprobante">Comprobante de Pago <span class="required">*</span></label>
+                <div class="file-input-wrapper">
+                    <label for="comprobante" class="file-input-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Sube tu comprobante (PDF o JPG)</span>
+                    </label>
+                    <input type="file" id="comprobante" name="comprobante" accept=".pdf,.jpg,.jpeg,.png" required>
+                </div>
+                <div class="file-name" id="fileName"></div>
+                <div class="helper-text">Formatos permitidos: PDF, JPG, JPEG, PNG. Tamaño máximo: 5MB</div>
+                <div class="error-message" id="error-comprobante">Este campo es requerido</div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Enviar Inscripción
+            </button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
